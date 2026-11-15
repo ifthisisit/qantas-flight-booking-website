@@ -1,0 +1,45 @@
+
+UED100 Assessment 2
+Qantas Website Prototype - Testing Results
+
+Test 1: Homepage
+Action: Open the homepage.
+Expected Result: The booking form and navigation appear.
+Actual Result: The homepage displays correctly.
+Status: PASS
+
+Test 2: Flight Search
+Action: Enter Sydney to Melbourne with valid dates.
+Expected Result: A success message appears.
+Actual Result: A green confirmation message appeared.
+Status: PASS
+
+Test 3: Date Validation
+Action: Enter a departure date in the past.
+Expected Result: An error message appears.
+Actual Result: An error message appeared.
+Status: PASS
+
+Test 4: Manage Booking
+Action: Enter ABC123 and Smith.
+Expected Result: Demonstration booking details appear.
+Actual Result: Booking details appeared.
+Status: PASS
+
+Test 5: Incorrect Booking
+Action: Enter an incorrect booking reference.
+Expected Result: An error message appears.
+Actual Result: An error message appeared.
+Status: PASS
+
+Test 6: Mobile Responsiveness
+Action: Open the homepage at 375px in Brave DevTools.
+Expected Result: The layout fits a mobile screen.
+Actual Result: The mobile layout displayed correctly.
+Status: PASS
+
+Test 7: Online Check-in
+Action: Enter ABC123 and Smith, then select seat 12A.
+Expected Result: A check-in confirmation appears.
+Actual Result: To be tested.
+Status: NOT YET TESTED

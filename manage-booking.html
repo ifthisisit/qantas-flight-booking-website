@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Manage Booking | Qantas UX Prototype</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+
+      <a href="index.html" class="logo">
+        Qantas UX Prototype
+      </a>
+
+      <button class="menu-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="nav-links">
+        Menu
+      </button>
+
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Book Flights</a>
+
+        <a href="manage-booking.html"
+           aria-current="page">
+          Manage Booking
+        </a>
+
+        <a href="check-in.html">Check-in</a>
+      </div>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Your journey</p>
+        <h1>Manage your booking</h1>
+        <p>
+          Find your flight details quickly and easily.
+        </p>
+      </div>
+    </section>
+
+    <section class="booking-section">
+      <div class="container">
+
+        <div class="booking-card">
+
+          <h2>Find your booking</h2>
+
+          <p>
+            Enter your booking reference and surname
+            to view your booking information.
+          </p>
+
+          <form id="manage-form">
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="booking-reference">
+                  Booking reference
+                </label>
+
+                <input
+                  type="text"
+                  id="booking-reference"
+                  placeholder="e.g. ABC123"
+                  maxlength="6"
+                  required>
+              </div>
+
+              <div class="form-group">
+                <label for="surname">
+                  Surname
+                </label>
+
+                <input
+                  type="text"
+                  id="surname"
+                  placeholder="Enter your surname"
+                  required>
+              </div>
+
+            </div>
+
+            <button type="submit"
+                    class="primary-button">
+              Find Booking
+            </button>
+
+            <p id="manage-message"
+               class="form-message"
+               role="status"
+               aria-live="polite"></p>
+
+          </form>
+
+          <div id="booking-result" hidden>
+            <h3>Booking found</h3>
+
+            <p><strong>Reference:</strong> ABC123</p>
+            <p><strong>Passenger:</strong> Smith</p>
+            <p><strong>Route:</strong> Sydney to Melbourne</p>
+            <p><strong>Status:</strong> Confirmed (Demo)</p>
+
+            <a href="check-in.html">
+              Continue to check-in
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>UED100 Assessment 2 | Educational UX Prototype</p>
+      <p>
+        Not affiliated with Qantas.
+        No real bookings are processed.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

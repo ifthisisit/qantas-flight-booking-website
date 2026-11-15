@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Flight Booking | Qantas UX Prototype</title>
+
+  <!-- Connects the CSS styling -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Connects the JavaScript functionality -->
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Website navigation -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="index.html" class="logo">
+        Qantas UX Prototype
+      </a>
+
+      <button class="menu-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="nav-links">
+        Menu
+      </button>
+
+      <div class="nav-links" id="nav-links">
+        <a href="index.html" aria-current="page">
+          Book Flights
+        </a>
+        <a href="manage-booking.html">
+          Manage Booking
+        </a>
+        <a href="check-in.html">
+          Check-in
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Main homepage heading -->
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Travel made simpler</p>
+        <h1>Where would you like to go?</h1>
+        <p>
+          Search for your next journey using our
+          simple flight booking interface.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive flight search -->
+    <section class="booking-section">
+      <div class="container">
+
+        <div class="booking-card">
+          <h2>Search Flights</h2>
+          <p>
+            Enter your travel details to begin.
+          </p>
+
+          <form id="flight-form">
+
+            <fieldset>
+              <legend>Journey type</legend>
+
+              <label>
+                <input type="radio"
+                       name="trip-type"
+                       value="return"
+                       checked>
+                Return
+              </label>
+
+              <label>
+                <input type="radio"
+                       name="trip-type"
+                       value="one-way">
+                One way
+              </label>
+            </fieldset>
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="departure">
+                  Flying from
+                </label>
+                <select id="departure" required>
+                  <option value="">
+                    Select departure
+                  </option>
+                  <option value="Sydney">Sydney</option>
+                  <option value="Melbourne">Melbourne</option>
+                  <option value="Brisbane">Brisbane</option>
+                  <option value="Perth">Perth</option>
+                  <option value="Adelaide">Adelaide</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="destination">
+                  Flying to
+                </label>
+                <select id="destination" required>
+                  <option value="">
+                    Select destination
+                  </option>
+                  <option value="Sydney">Sydney</option>
+                  <option value="Melbourne">Melbourne</option>
+                  <option value="Brisbane">Brisbane</option>
+                  <option value="Perth">Perth</option>
+                  <option value="Adelaide">Adelaide</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="departure-date">
+                  Departure date
+                </label>
+                <input type="date"
+                       id="departure-date"
+                       required>
+              </div>
+
+              <div class="form-group"
+                   id="return-date-group">
+                <label for="return-date">
+                  Return date
+                </label>
+                <input type="date"
+                       id="return-date"
+                       required>
+              </div>
+
+              <div class="form-group">
+                <label for="passengers">
+                  Passengers
+                </label>
+                <select id="passengers">
+                  <option value="1">1 passenger</option>
+                  <option value="2">2 passengers</option>
+                  <option value="3">3 passengers</option>
+                  <option value="4">4 passengers</option>
+                </select>
+              </div>
+
+            </div>
+
+            <button type="submit"
+                    class="primary-button">
+              Search Flights
+            </button>
+
+            <p id="flight-message"
+               class="form-message"
+               role="status"
+               aria-live="polite"></p>
+
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Additional travel services -->
+    <section class="services-section">
+      <div class="container">
+
+        <h2>Manage your journey</h2>
+
+        <div class="service-grid">
+
+          <article class="service-card">
+            <h3>Manage Booking</h3>
+            <p>
+              Find your booking using your
+              reference number and surname.
+            </p>
+            <a href="manage-booking.html">
+              Manage your booking
+            </a>
+          </article>
+
+          <article class="service-card">
+            <h3>Online Check-in</h3>
+            <p>
+              Access a simplified check-in
+              demonstration.
+            </p>
+            <a href="check-in.html">
+              Go to check-in
+            </a>
+          </article>
+
+          <article class="service-card">
+            <h3>Accessible Travel</h3>
+            <p>
+              Clear navigation, readable forms
+              and responsive layouts help
+              make travel planning easier.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        UED100 Assessment 2 |
+        Educational UX Prototype
+      </p>
+      <p>
+        Not affiliated with Qantas.
+        No real bookings are processed.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
