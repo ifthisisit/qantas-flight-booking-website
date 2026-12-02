@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<!--
+  UED100 Assessment 3 | Flight Booking page (index.html)
+  Educational Qantas-inspired UX prototype. Not affiliated with Qantas.
+
+  This single file drops straight into your repo root. It keeps using
+  css/style.css and js/script.js, and adds its own improvements in the
+  <style> and <script> blocks below.
+
+  Change tags used in the comments (swap for your own finding IDs once
+  your testing is complete):
+    [A11Y] accessibility (WCAG 2.1 AA)    [UX]   usability
+    [SEC]  security / input validation    [SEO]  Lighthouse SEO / Best Practices
+    [RESP] responsiveness                 [PROC] process / documentation
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- Makes the layout scale correctly on phones (responsive design) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Flight Booking | Qantas UX Prototype</title>
+
+  <!-- [SEO] Meta description improves the Lighthouse SEO score -->
+  <meta name="description"
+        content="Educational UX prototype of a flight booking page. Search flights, manage a booking and complete online check-in. Not affiliated with Qantas.">
+
+  <!-- [SEO] Browser toolbar colour on mobile, matches the brand red -->
+  <meta name="theme-color" content="#c8102e">
+
+  <!-- [SEO] Inline favicon: stops the missing favicon.ico 404 in the
+       DevTools console that Lighthouse Best Practices flags -->
+  <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23c8102e'/%3E%3Cpath d='M20 58l60-26-14 40-18-12-12 14-4-18z' fill='white'/%3E%3C/svg%3E">
+
+  <!-- Connects the main CSS styling -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Assessment 3 improvements (loaded after style.css so they take priority).
+       You can later move these rules into css/style.css. -->
+  <style>
+    /* [UX] The hidden attribute must beat display:flex on .form-group,
+       otherwise the Return date field stays visible on "One way". */
+    [hidden] { display: none !important; }
+
+    /* [A11Y] Skip link: off-screen until focused (WCAG 2.4.1) */
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -60px;
+      z-index: 100;
+      padding: 12px 18px;
+      background: var(--dark);
+      color: var(--white);
+      font-weight: bold;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* [A11Y] Visible keyboard focus everywhere (WCAG 2.4.7) */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex="-1"]:focus-visible {
+      outline: 3px solid var(--dark);
+      outline-offset: 3px;
+    }
+    main:focus { outline: none; }
+
+    /* [UX] Hint text under the form fields */
+    .form-hint {
+      margin: 16px 0 0;
+      color: var(--grey);
+      font-size: 0.95rem;
+    }
+
+    /* [A11Y] Message styles use classes, not inline colours. Both colours
+       pass 4.5:1 contrast on white (WCAG 1.4.3), and the icon plus the
+       "Error:" / "Success:" text means colour is never the only signal
+       (WCAG 1.4.1). */
+    .form-message.is-error   { color: #a20c25; }
+    .form-message.is-success { color: #176b3a; }
+    .form-message.is-error::before   { content: "\26A0\FE0F  "; }
+    .form-message.is-success::before { content: "\2713  "; }
+
+    /* [A11Y] Invalid fields get a thicker border, not just a colour */
+    [aria-invalid="true"] {
+      border-color: #a20c25 !important;
+      border-width: 2px !important;
+    }
+
+    /* [A11Y] Placeholder text meets 4.5:1 contrast */
+    ::placeholder { color: #5c6670; opacity: 1; }
+
+    /* [RESP] 44px minimum touch targets on phones */
+    @media (max-width: 700px) {
+      .nav-links a,
+      .menu-toggle,
+      .primary-button {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+    }
+
+    /* [A11Y] Respect the reduced-motion setting */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <!-- Connects the main JavaScript (defer = runs after the HTML is parsed) -->
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- [A11Y] Skip link: lets keyboard and screen reader users jump past
+       the navigation (WCAG 2.4.1 Bypass Blocks) -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Website navigation -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="index.html" class="logo">
+        Qantas UX Prototype
+      </a>
+
+      <!-- Mobile menu button. js/script.js toggles aria-expanded and .open.
+           [A11Y] aria-label gives the button a clearer accessible name. -->
+      <button class="menu-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="nav-links"
+              aria-label="Toggle navigation menu">
+        Menu
+      </button>
+
+      <div class="nav-links" id="nav-links">
+        <a href="index.html" aria-current="page">
+          Book Flights
+        </a>
+        <a href="manage-booking.html">
+          Manage Booking
+        </a>
+        <a href="check-in.html">
+          Check-in
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- [A11Y] id + tabindex="-1" make this the target of the skip link -->
+  <main id="main-content" tabindex="-1">
+
+    <!-- Main homepage heading -->
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow">Travel made simpler</p>
+        <h1 id="page-title">Where would you like to go?</h1>
+        <p>
+          Search for your next journey using our
+          simple flight booking interface.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive flight search -->
+    <section class="booking-section" aria-labelledby="search-heading">
+      <div class="container">
+
+        <div class="booking-card">
+          <h2 id="search-heading">Search Flights</h2>
+
+          <!-- [UX] Tells people up front that every field is needed,
+               which reduces validation errors on submit -->
+          <p id="form-intro">
+            Enter your travel details to begin. All fields are required.
+          </p>
+
+          <!-- [SEC] method="post": if this form were ever submitted for real,
+               details would travel in the request body, never in the URL.
+               JavaScript intercepts the submit, so no data leaves the page.
+               A real build would also validate on the server and use HTTPS. -->
+          <form id="flight-form"
+                method="post"
+                action="index.html"
+                aria-describedby="form-intro">
+
+            <fieldset>
+              <legend>Journey type</legend>
+
+              <label>
+                <input type="radio"
+                       name="trip-type"
+                       value="return"
+                       checked>
+                Return
+              </label>
+
+              <label>
+                <input type="radio"
+                       name="trip-type"
+                       value="one-way">
+                One way
+              </label>
+            </fieldset>
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="departure">
+                  Flying from
+                </label>
+                <select id="departure" name="departure" required>
+                  <option value="">
+                    Select departure
+                  </option>
+                  <option value="Sydney">Sydney</option>
+                  <option value="Melbourne">Melbourne</option>
+                  <option value="Brisbane">Brisbane</option>
+                  <option value="Perth">Perth</option>
+                  <option value="Adelaide">Adelaide</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="destination">
+                  Flying to
+                </label>
+                <select id="destination" name="destination" required>
+                  <option value="">
+                    Select destination
+                  </option>
+                  <option value="Sydney">Sydney</option>
+                  <option value="Melbourne">Melbourne</option>
+                  <option value="Brisbane">Brisbane</option>
+                  <option value="Perth">Perth</option>
+                  <option value="Adelaide">Adelaide</option>
+                </select>
+              </div>
+
+              <!-- [UX] The script below sets min to today's date, so past
+                   dates cannot be picked. [A11Y] aria-describedby links
+                   the hint text to the field. -->
+              <div class="form-group">
+                <label for="departure-date">
+                  Departure date
+                </label>
+                <input type="date"
+                       id="departure-date"
+                       name="departure-date"
+                       aria-describedby="date-hint"
+                       required>
+              </div>
+
+              <!-- Hidden on "One way" journeys (see the [hidden] CSS rule) -->
+              <div class="form-group"
+                   id="return-date-group">
+                <label for="return-date">
+                  Return date
+                </label>
+                <input type="date"
+                       id="return-date"
+                       name="return-date"
+                       aria-describedby="date-hint"
+                       required>
+              </div>
+
+              <div class="form-group">
+                <label for="passengers">
+                  Passengers
+                </label>
+                <select id="passengers" name="passengers">
+                  <option value="1">1 passenger</option>
+                  <option value="2">2 passengers</option>
+                  <option value="3">3 passengers</option>
+                  <option value="4">4 passengers</option>
+                </select>
+              </div>
+
+            </div>
+
+            <!-- [UX] Hint explains the date rules before an error occurs -->
+            <p id="date-hint" class="form-hint">
+              Choose today or a later date. Your return date must be on or
+              after your departure date.
+            </p>
+
+            <button type="submit"
+                    class="primary-button">
+              Search Flights
+            </button>
+
+            <!-- Live region: screen readers announce the result.
+                 [A11Y] tabindex="-1" lets the script move focus here. -->
+            <p id="flight-message"
+               class="form-message"
+               role="status"
+               aria-live="polite"
+               tabindex="-1"></p>
+
+          </form>
+
+          <!-- [A11Y] Fallback when JavaScript is off: explains why the
+               search does not run instead of failing silently -->
+          <noscript>
+            <p class="form-message is-error">
+              Error: this prototype needs JavaScript turned on to run
+              the flight search.
+            </p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- Additional travel services -->
+    <section class="services-section" aria-labelledby="services-heading">
+      <div class="container">
+
+        <h2 id="services-heading">Manage your journey</h2>
+
+        <div class="service-grid">
+
+          <article class="service-card">
+            <h3>Manage Booking</h3>
+            <p>
+              Find your booking using your
+              reference number and surname.
+            </p>
+            <a href="manage-booking.html">
+              Manage your booking
+            </a>
+          </article>
+
+          <article class="service-card">
+            <h3>Online Check-in</h3>
+            <p>
+              Check in and choose your seat using your
+              reference number and surname.
+            </p>
+            <a href="check-in.html">
+              Go to check-in
+            </a>
+          </article>
+
+          <article class="service-card">
+            <h3>Accessible Travel</h3>
+            <p>
+              Clear navigation, readable forms
+              and responsive layouts help
+              make travel planning easier.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <!-- [PROC] Updated from "Assessment 2" -->
+      <p>
+        UED100 Assessment 3 |
+        Educational UX Prototype
+      </p>
+      <p>
+        Not affiliated with Qantas.
+        No real bookings are processed.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Assessment 3 improvements for the flight form.
+       Runs on the window "load" event, so it registers after js/script.js
+       and its message wins over the older inline-colour message.
+       You can later move this into js/script.js. -->
+  <script>
+    window.addEventListener("load", function () {
+      var form = document.getElementById("flight-form");
+      if (!form) { return; }
+
+      var departure = document.getElementById("departure");
+      var destination = document.getElementById("destination");
+      var departureDate = document.getElementById("departure-date");
+      var returnDate = document.getElementById("return-date");
+      var message = document.getElementById("flight-message");
+
+      // Today as YYYY-MM-DD in local time ("en-CA" gives that format)
+      var today = new Date().toLocaleDateString("en-CA");
+
+      // [UX] Stop past dates being chosen in the date picker
+      departureDate.min = today;
+      returnDate.min = today;
+
+      // Keeps the return date on or after the departure date
+      departureDate.addEventListener("change", function () {
+        returnDate.min = departureDate.value || today;
+      });
+
+      // [A11Y] Shows a message with a class + text prefix (not colour alone).
+      // [SEC] textContent (never innerHTML) keeps any input as inert text.
+      function showMessage(text, type) {
+        message.style.color = "";          // clears the older inline colour
+        message.classList.remove("is-error", "is-success");
+        message.classList.add(type === "error" ? "is-error" : "is-success");
+        message.textContent = text;
+      }
+
+      // [A11Y] Links a field to its error (WCAG 3.3.1, 4.1.3)
+      function setInvalid(field, isInvalid) {
+        if (isInvalid) {
+          field.setAttribute("aria-invalid", "true");
+          field.setAttribute("aria-describedby", "flight-message");
+        } else {
+          field.removeAttribute("aria-invalid");
+          field.setAttribute("aria-describedby", "date-hint");
+        }
+      }
+
+      // Shows an error and moves keyboard focus to the problem field
+      function fail(field, text) {
+        setInvalid(field, true);
+        showMessage("Error: " + text, "error");
+        field.focus();
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault(); // [SEC] no data is sent anywhere
+
+        [departure, destination, departureDate, returnDate].forEach(
+          function (field) { setInvalid(field, false); }
+        );
+
+        var oneWay =
+          document.querySelector('input[name="trip-type"]:checked').value ===
+          "one-way";
+
+        if (departure.value === destination.value) {
+          fail(destination,
+            "Choose a different destination from your departure city.");
+          return;
+        }
+
+        if (departureDate.value < today) {
+          fail(departureDate, "Choose a departure date of today or later.");
+          return;
+        }
+
+        if (!oneWay && returnDate.value < departureDate.value) {
+          fail(returnDate,
+            "Choose a return date on or after your departure date.");
+          return;
+        }
+
+        showMessage(
+          "Success: flight search submitted. This is a demonstration " +
+          "prototype, so no real flights are searched.",
+          "success"
+        );
+      });
+    });
+  </script>
+
+</body>
+</html>
